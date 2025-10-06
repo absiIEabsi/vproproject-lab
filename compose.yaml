@@ -1,0 +1,50 @@
+services:
+  vprodb:
+    # build: absicamara/vdb Not needed if image is already built
+    image:  absicamara/vdb
+    container_name: vprodb
+    ports:
+      - "3306:3306"
+    volumes:
+      - vprodbdata:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=vprodbpass
+
+
+  vprocache01:
+    image: absicamara/vcache01
+    container_name: vprocache01
+    ports:
+      - "11211:11211"
+
+
+  vpromq01:
+    image: absicamara/mq01
+    container_name: vpromq01
+    ports:
+      - "5672:5672"
+    environment:
+      - RABBITMQ_DEFAULT_USER=guest
+      - RABBITMQ_DEFAULT_PASS=guest
+
+  vproapp:
+    build: absicamara/vapp
+    image: absicamara/vapp
+    container_name: vproapp
+    ports:
+      - "8080:8080"
+    volumes:
+      - vproappdata:/usr/local/tomcat/webapps
+
+  vproweb:
+    # build: absicamara/vweb Not needed if image is already built
+    image: absicamara/vweb
+    container_name: vproweb
+    ports:
+      - "80:80"
+
+
+volumes:
+  vprodbdata:
+  vproappdata:
+  
